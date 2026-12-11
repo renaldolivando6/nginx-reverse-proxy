@@ -14,7 +14,7 @@ set -euo pipefail
 BASE=/opt/apps/nginx-reverse-proxy
 # Domain yang sertifikatnya diterbitkan otomatis. Tambah situs = tambah domain
 # di sini, server block port 80 di http.conf, dan file 443 di conf.d/.
-DOMAINS=(wezy.dazytech.web.id kiu.dazytech.web.id)
+DOMAINS=(wezy.dazytech.web.id kiu.dazytech.web.id plts.dazytech.web.id)
 CERTBOT_IMAGE=certbot/certbot
 DOCKER=$(command -v docker)
 
@@ -159,5 +159,5 @@ for d in "${DOMAINS[@]}"; do
     code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 10 \
         --resolve "$d:443:127.0.0.1" "https://$d/api/health/" || true)
     echo "== https://$d/api/health/ -> HTTP $code"
-    [ "$code" != 502 ] || echo "   502: aplikasi belum jalan (wezy-app: workflow Deploy Wezy di repo wezy; kiu-app: docs/OPERASIONAL.md di repo kiu)."
+    [ "$code" != 502 ] || echo "   502: aplikasi belum jalan (wezy-app: workflow Deploy Wezy di repo wezy; kiu-app: docs/OPERASIONAL.md di repo kiu; plts-app: README repo plts-essential)."
 done

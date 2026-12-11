@@ -1,4 +1,4 @@
-# Reverse proxy server AWS LB-SB-1 (wezy.dazytech.web.id, kiu.dazytech.web.id)
+# Reverse proxy server AWS LB-SB-1 (wezy.dazytech.web.id, kiu.dazytech.web.id, plts.dazytech.web.id)
 
 Server AWS untuk Wezy dan Kiu: `nginx-reverse-proxy`, `wezy-app` (repo `wezy`), `kiu-app` (repo `kiu`),
 plus `foto-audit`.
@@ -14,6 +14,7 @@ Terpisah dari server AWS utama WEB_LINUX (config di `nginx/` root repo, `deploy-
 | `nginx/conf.d/http.conf` | port 80: acme-challenge certbot, redirect ke HTTPS, host asing ditutup |
 | `nginx/conf.d/wezy.conf` | port 443: `wezy.dazytech.web.id` -> `wezy-app:3000`, SNI asing ditolak |
 | `nginx/conf.d/kiu.conf` | port 443: `kiu.dazytech.web.id` -> `kiu-app:3000`, endpoint SSE `/api/*/*/stream/` tanpa buffer |
+| `nginx/conf.d/plts.conf` | port 443: `plts.dazytech.web.id` -> `plts-app:80` (mockup & penawaran calon klien PLTS, HTML statis, hanya GET/HEAD) |
 | `deploy/apply.sh` | dijalankan di server lewat SSM: terbit sertifikat (bila belum ada), uji `nginx -t`, terapkan, pasang timer perpanjangan |
 
 Upstream dipanggil lewat variabel + resolver Docker, jadi nginx tetap start walau
