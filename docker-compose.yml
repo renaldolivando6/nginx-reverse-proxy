@@ -5,6 +5,14 @@ services:
     image: nginx:alpine
     container_name: nginx-reverse-proxy
     restart: unless-stopped
+    # Server dipakai bersama banyak app: batas RAM (puncak terukur Des 2026: 25 MB).
+    mem_limit: 256m
+    # Access log nginx ke stdout sekitar 40 MB/hari; tanpa rotasi tumbuh sampai disk penuh.
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
     ports:
       - "80:80"
       - "443:443"
